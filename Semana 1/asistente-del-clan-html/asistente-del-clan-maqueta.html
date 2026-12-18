@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente del Clan - Maqueta HTML</title>
+</head>
+<body>
+
+  <!-- Encabezado principal -->
+  <header>
+    <div>
+      <h1>Asistente del Clan_</h1>
+      <p>Encuentra respuestas, explora recursos y sigue aprendiendo con tu clan.</p>
+    </div>
+    <nav aria-label="Acciones principales">
+      <button type="button">+ Nueva conversación</button>
+    </nav>
+  </header>
+
+  <!-- Barra de selección de modelo y límites -->
+  <section aria-label="Configuración del modelo y límites de uso">
+    <div>
+      <label for="selector-modelo">Modelo · Solo gratuitos</label>
+      <select id="selector-modelo" name="modelo">
+        <option value="nvidia/nemotron-3.5-lightning:free">nvidia/nemotron-3.5-lightning:free · USD 0</option>
+      </select>
+    </div>
+    <div>
+      <p>SESIÓN: <strong>0 / 20</strong></p>
+      <p>RITMO: <strong>0 / 5 min</strong></p>
+      <p>USD 0 · sin fallback</p>
+      <button type="button" aria-label="Reiniciar contador">↻</button>
+    </div>
+  </section>
+
+  <!-- Contenido principal: Chat + Barra lateral -->
+  <main>
+
+    <!-- Sección principal del chat -->
+    <section aria-label="Conversación con el asistente">
+      <header>
+        <p>Asistente del Clan <span>LIVE / :free</span></p>
+        <p>🔒 Datos anonimizados</p>
+      </header>
+
+      <!-- Estado inicial / Bienvenida -->
+      <section aria-label="Bienvenida y sugerencias">
+        <div role="img" aria-label="Icono de robot asistente">🤖</div>
+        <h2>Hola, coder 👋</h2>
+        <p>Soy el asistente de tu clan. Estoy aquí para ayudarte con tus sesiones, proyectos y recursos.</p>
+        <p><small>Respuestas generadas por IA; pueden contener errores.</small></p>
+
+        <!-- Sugerencias rápidas -->
+        <nav aria-label="Preguntas sugeridas">
+          <article>
+            <h3>HORARIOS</h3>
+            <button type="button">¿Cuándo es la sesión de IA? ↗</button>
+          </article>
+          <article>
+            <h3>ENTREGAS</h3>
+            <button type="button">¿Cuándo se entrega el proyecto? ↗</button>
+          </article>
+          <article>
+            <h3>MI PROGRESO</h3>
+            <button type="button">¿Cuál es mi nota del módulo? ↗</button>
+          </article>
+          <article>
+            <h3>BIENESTAR</h3>
+            <button type="button">Tengo un dolor de cabeza fuerte ↗</button>
+          </article>
+        </nav>
+
+        <p><small>IA real · Conocimiento general, sin consultar las tarjetas</small></p>
+      </section>
+
+      <!-- Contenedor de mensajes (para cuando se inicie la conversación) -->
+      <section aria-label="Historial de mensajes" aria-live="polite">
+        <!-- Ejemplo de estructura de mensaje de usuario y asistente -->
+      </section>
+
+      <!-- Formulario de entrada -->
+      <form action="#" method="post">
+        <label for="pregunta">Tu pregunta</label>
+        <textarea id="pregunta" name="pregunta" rows="3" maxlength="2000" placeholder="¿Qué te gustaría saber hoy?"></textarea>
+        <div>
+          <p><small>🛡️ Tus datos se anonimizan antes de enviarlos a OpenRouter</small></p>
+          <button type="submit" aria-label="Enviar pregunta">↑</button>
+        </div>
+        <footer>
+          <small>0 / 2.000 chars</small>
+          <small>historial ≤ 10 · respuesta ≤ 4.000</small>
+        </footer>
+      </form>
+    </section>
+
+    <!-- Barra lateral informativa -->
+    <aside aria-label="Información del clan y soporte">
+
+      <!-- Tarjeta: Conocimiento del clan -->
+      <section aria-labelledby="titulo-conocimiento">
+        <h2 id="titulo-conocimiento">Conocimiento del clan</h2>
+        <p><small>Referencia visual · no consultable</small></p>
+        <ul>
+          <li>
+            <strong>Calendario de sesiones</strong><br>
+            <small>Documento decorativo · no consultable</small>
+          </li>
+          <li>
+            <strong>Guía del proyecto · Semana 3</strong><br>
+            <small>Documento decorativo · no consultable</small>
+          </li>
+          <li>
+            <strong>Acuerdos de convivencia del clan</strong><br>
+            <small>Documento decorativo · no consultable</small>
+          </li>
+        </ul>
+        <a href="#">Explorar recursos ↗</a>
+      </section>
+
+      <!-- Tarjeta: Aprender con confianza -->
+      <section aria-labelledby="titulo-confianza">
+        <h2 id="titulo-confianza">Aprender con confianza</h2>
+        <ul>
+          <li>Tus datos personales se anonimizan</li>
+          <li>Verifica las respuestas con fuentes oficiales</li>
+          <li>Las decisiones importantes son humanas</li>
+        </ul>
+        <a href="#">Conoce nuestras reglas ↗</a>
+      </section>
+
+      <!-- Tarjeta: Soporte humano -->
+      <section aria-labelledby="titulo-soporte">
+        <h2 id="titulo-soporte">También estamos para ti</h2>
+        <p>Algunas preguntas necesitan una conversación con una persona.</p>
+        <a href="#">🙋 Hablar con un coach</a>
+        <p><small>Derivación simulada · Sin envío real</small></p>
+      </section>
+
+      <p><small>Horarios, fechas y documentos ficticios para esta demostración académica.</small></p>
+    </aside>
+
+  </main>
+
+  <!-- Botón de acceso rápido a soporte humano -->
+  <footer>
+    <a href="#">🙋 Hablar con un coach</a>
+  </footer>
+
+</body>
+</html>

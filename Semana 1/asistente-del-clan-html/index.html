@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente del Clan</title>
+<meta name="description" content="Simulador académico de asistente de IA responsable para el clan.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="brand"><span class="logo">AC</span><div><strong>Asistente del Clan</strong><small>Simulador académico · IA responsable</small></div></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-tab="chat" aria-selected="true">Asistente</button>
+    <button role="tab" class="tab" data-tab="reglas" aria-selected="false">IA responsable</button>
+    <button role="tab" class="tab" data-tab="matriz" aria-selected="false">Matriz de modelos</button>
+  </nav>
+</header>
+<div class="banner">⚠️ Esta es una simulación educativa: las respuestas se generan localmente con datos ficticios. Verifica siempre la información con tu coach.</div>
+
+<main>
+<section id="chat" class="panel active">
+  <div class="chat-grid">
+    <div class="card chat">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="msg bot"><p>¡Hola! Soy el asistente del clan. Pregúntame por sesiones, entregas, reglas, recursos, asistencia o trabajo en equipo.</p></div>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta… (Enter para enviar)"></textarea>
+        <button type="submit" class="btn primary">Enviar</button>
+      </form>
+      <p class="hint">🔒 Correos, celulares y documentos se ocultan antes de procesar tu mensaje.</p>
+    </div>
+    <aside class="card side">
+      <h3>Fuentes disponibles</h3>
+      <ul id="sources" class="sources"></ul>
+      <h3>¿Tema delicado?</h3>
+      <p class="muted">Salud, notas, permanencia o dinero los atiende siempre una persona.</p>
+      <button class="btn outline open-coach" type="button">Hablar con un coach</button>
+    </aside>
+  </div>
+</section>
+
+<section id="reglas" class="panel">
+  <h2>Reglas de IA responsable</h2>
+  <div class="rule-grid" id="rules"></div>
+  <div class="card tester">
+    <h3>Probador de anonimización</h3>
+    <label for="testerInput">Escribe un texto con datos personales</label>
+    <textarea id="testerInput" rows="3">Mi correo es ana@correo.com, mi celular 3001234567 y mi documento 1023456789.</textarea>
+    <p class="label">Resultado protegido (<span id="testerCount">0</span> datos ocultos):</p>
+    <pre id="testerOutput" class="output"></pre>
+  </div>
+</section>
+
+<section id="matriz" class="panel">
+  <h2>Matriz de selección de modelos</h2>
+  <div class="matrix-layout">
+    <div class="card">
+      <h3>Pesos de criterios (suman 100%)</h3>
+      <div id="sliders"></div>
+      <label for="minimum">Privacidad mínima requerida</label>
+      <select id="minimum">
+        <option value="1">Sin mínimo</option><option value="3">3 o más</option><option value="4">4 o más</option><option value="5">5</option>
+      </select>
+      <button id="reset" type="button" class="btn outline">Restablecer pesos</button>
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table class="model-table">
+        <thead><tr><th>Modelo</th><th>Calidad</th><th>Costo</th><th>Privacidad</th><th>Latencia</th><th>Puntaje</th></tr></thead>
+        <tbody id="modelRows"></tbody>
+      </table></div>
+      <p id="summary" class="summary"></p>
+      <p class="muted formula">Puntaje = Σ (calificación × peso / 100). Escala 1–5.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">Asistente del Clan · Proyecto académico · Sin APIs externas ni almacenamiento de datos</footer>
+
+<dialog id="coachDialog">
+  <h3>Derivar a un coach</h3>
+  <p id="coachText">Una persona del equipo revisará tu caso con confidencialidad.</p>
+  <div class="actions"><button class="btn outline" data-close>Cerrar</button><button class="btn primary" id="sendCoach">Simular solicitud</button></div>
+</dialog>
+<dialog id="sourceDialog">
+  <h3 id="sourceTitle"></h3>
+  <p id="sourceDetail"></p>
+  <div class="actions"><button class="btn outline" data-close>Cerrar</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
