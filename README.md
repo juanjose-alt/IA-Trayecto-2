@@ -3,7 +3,7 @@
 Proyecto desarrollado para el **Trayecto 2 de Inteligencia Artificial**, enfocado en el diseño, evaluación de modelos y despliegue de un asistente académico para el aprendizaje de desarrollo de software.
 
 ## Enlace al proyecto desplegado
-* **Chatbot publicado (Lovable):** https://lovable.dev/projects/39b0db47-5f6b-4ca7-a22f-ee658f60165b
+* **Chatbot publicado (Lovable):** https://clannakamotochatbot.lovable.app/
 
 ## Estructura del Trayecto 2
 
